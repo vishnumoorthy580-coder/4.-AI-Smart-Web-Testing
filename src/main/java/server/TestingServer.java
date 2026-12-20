@@ -27,13 +27,15 @@ import java.util.List;
 
 public class TestingServer {
 
-    private static final int PORT = 8080;
+	private static final int PORT = Integer.parseInt(
+	        System.getenv().getOrDefault("PORT", "8080")
+	);
 
     public static void main(String[] args) throws IOException {
 
-        HttpServer server = HttpServer.create(
-                new InetSocketAddress("localhost", PORT), 0
-        );
+    	HttpServer server = HttpServer.create(
+    	        new InetSocketAddress("0.0.0.0", PORT), 0
+    	);
 
         server.createContext("/", exchange -> {
             if (!"GET".equalsIgnoreCase(exchange.getRequestMethod())) {
@@ -63,6 +65,30 @@ public class TestingServer {
         });
 
         server.createContext("/api/scan", exchange -> {
+        	// Allow requests from the deployed Vercel frontend
+        	exchange.getResponseHeaders().set(
+        	        "Access-Control-Allow-Origin",
+        	        "https://4-ai-smart-web-testing.vercel.app"
+        	);
+
+        	exchange.getResponseHeaders().set(
+        	        "Access-Control-Allow-Methods",
+        	        "POST, OPTIONS"
+        	);
+
+        	exchange.getResponseHeaders().set(
+        	        "Access-Control-Allow-Headers",
+        	        "Content-Type, Authorization"
+        	);
+
+        	exchange.getResponseHeaders().set("Vary", "Origin");
+
+        	// Handle browser preflight requests
+        	if ("OPTIONS".equalsIgnoreCase(exchange.getRequestMethod())) {
+        	    exchange.sendResponseHeaders(204, -1);
+        	    exchange.close();
+        	    return;
+        	}
             if (!"POST".equalsIgnoreCase(
                     exchange.getRequestMethod())) {
                 sendJson(exchange, 405,
@@ -141,9 +167,17 @@ public class TestingServer {
             WebDriver driver = null;
 
             try {
-                driver = new ChromeDriver();
-                driver.manage().window().maximize();
-                driver.get(url);
+            	org.openqa.selenium.chrome.ChromeOptions options =
+            	        new org.openqa.selenium.chrome.ChromeOptions();
+
+            	options.addArguments("--headless=new");
+            	options.addArguments("--no-sandbox");
+            	options.addArguments("--disable-dev-shm-usage");
+            	options.addArguments("--disable-gpu");
+            	options.addArguments("--window-size=1920,1080");
+
+            	driver = new ChromeDriver(options);
+            	driver.get(url);
 
                 status = executor.executeTestCase(driver, testCase);
 

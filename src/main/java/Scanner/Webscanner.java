@@ -15,6 +15,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.chrome.ChromeOptions;
 
 public class Webscanner {
 
@@ -28,9 +29,16 @@ public class Webscanner {
         List<WebElementInfo> elements = new ArrayList<>();
 
         try {
-            driver = new ChromeDriver();
+        	ChromeOptions options = new ChromeOptions();
 
-            driver.manage().window().maximize();
+        	options.addArguments("--headless=new");
+        	options.addArguments("--no-sandbox");
+        	options.addArguments("--disable-dev-shm-usage");
+        	options.addArguments("--disable-gpu");
+        	options.addArguments("--window-size=1920,1080");
+
+        	driver = new ChromeDriver(options);
+
             driver.manage().timeouts()
                     .implicitlyWait(Duration.ofSeconds(5));
 
