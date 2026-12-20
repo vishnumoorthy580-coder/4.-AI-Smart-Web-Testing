@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Web Testing</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        header {
+            background: #14213d;
+            color: white;
+            padding: 26px 20px;
+        }
+
+        .container {
+            width: min(1180px, 94%);
+            margin: 25px auto;
+        }
+
+        .brand {
+            max-width: 1180px;
+            margin: auto;
+        }
+
+        .brand h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        .brand p {
+            margin: 0;
+            color: #d8e1f2;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e1e7ef;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px rgba(20, 33, 61, 0.04);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: 700;
+        }
+
+        .url-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        input[type="url"] {
+            flex: 1;
+            min-width: 0;
+            padding: 13px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 13px 20px;
+            background: #2563eb;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .hint {
+            margin: 12px 0 0;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        #message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            overflow-wrap: anywhere;
+        }
+
+        #message.info {
+            display: block;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        #message.success {
+            display: block;
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        #message.error {
+            display: block;
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #e1e7ef;
+        }
+
+        .summary-card span {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card strong {
+            font-size: 28px;
+        }
+
+        .passed {
+            color: #059669;
+        }
+
+        .failed {
+            color: #dc2626;
+        }
+
+        .errored {
+            color: #d97706;
+        }
+
+        .unsupported {
+            color: #64748b;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        #reportMessage {
+            color: #64748b;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+            margin: 8px 0 0;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+        }
+
+        th, td {
+            padding: 13px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5eaf1;
+            vertical-align: top;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        td {
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-PASS {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-FAIL {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-ERROR {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-UNSUPPORTED {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .empty {
+            padding: 28px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 760px) {
+            .url-row {
+                flex-direction: column;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .brand h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <h1>AI Smart Web Testing</h1>
+        <p>Scan websites, generate tests, and review execution results.</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="panel">
+        <form id="scanForm">
+            <label for="websiteUrl">Website URL</label>
+
+            <div class="url-row">
+                <input
+                    type="url"
+                    id="websiteUrl"
+                    placeholder="https://example.com"
+                    required
+                >
+
+                <button type="submit" id="scanButton">
+                    Start Testing
+                </button>
+            </div>
+
+            <p class="hint">
+                Use a website you own or are authorized to test.
+                The initial scanner checks common web elements and
+                does not intentionally submit forms or click links.
+            </p>
+        </form>
+
+        <div id="message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="summarySection" hidden>
+        <div class="summary-grid">
+
+			<div class="summary-card">
+			    <span>Total tests</span>
+			    <strong id="totalCount">0</strong>
+			</div>
+
+			<div class="summary-card">
+			    <span>Passed</span>
+			    <strong id="passedCount" class="passed">0</strong>
+			</div>
+
+			<div class="summary-card">
+			    <span>Failed</span>
+			    <strong id="failedCount" class="failed">0</strong>
+			</div>
+
+			<div class="summary-card">
+			    <span>Errors</span>
+			    <strong id="errorCount" class="errored">0</strong>
+			</div>
+
+			<div class="summary-card">
+			    <span>Unsupported</span>
+			    <strong id="unsupportedCount" class="unsupported">0</strong>
+			</div>
+
+			<div class="summary-card">
+			    <span>Pass Percentage</span>
+			    <strong id="passPercentage" class="passed">0%</strong>
+			</div>
+			</div>
+
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Execution Results</h2>
+                    <p class="hint">
+                        Review the result and details for each generated test.
+                    </p>
+                </div>
+            </div>
+
+            <p id="reportMessage"></p>
+
+            <div class="table-wrap">
+                <table>
+
+					<thead>
+					    <tr>
+					        <th>Test Case Number</th>
+					        <th>Description</th>
+					        <th>Input</th>
+					        <th>Expected Result</th>
+					        <th>Actual Result</th>
+					        <th>Status</th>
+					    </tr>
+					</thead>
+
+
+                    <tbody id="resultsBody">
+                        <tr>
+                            <td colspan="4" class="empty">
+                                No tests have been executed yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+
+</main>
+
+<footer>
+    AI Smart Web Testing Platform
+</footer>
+
+<script>
+    const scanForm = document.getElementById("scanForm");
+    const websiteUrl = document.getElementById("websiteUrl");
+    const scanButton = document.getElementById("scanButton");
+    const message = document.getElementById("message");
+    const summarySection = document.getElementById("summarySection");
+    const resultsBody = document.getElementById("resultsBody");
+
+    function showMessage(text, type) {
+        message.textContent = text;
+        message.className = type;
+    }
+
+    function setCount(id, value) {
+        document.getElementById(id).textContent =
+            Number.isFinite(Number(value)) ? Number(value) : 0;
+    }
+
+    function addCell(row, value) {
+        const cell = document.createElement("td");
+        cell.textContent = value == null || value === ""
+            ? "—"
+            : String(value);
+        row.appendChild(cell);
+        return cell;
+    }
+
+
+	
+
+		function renderResults(data) {
+		    setCount("totalCount", data.totalCount);
+		    setCount("passedCount", data.passedCount);
+		    setCount("failedCount", data.failedCount);
+		    setCount("errorCount", data.errorCount);
+		    setCount("unsupportedCount", data.unsupportedCount);
+
+		    const total = Number(data.totalCount) || 0;
+		    const passed = Number(data.passedCount) || 0;
+
+		    const percentage = total > 0
+		        ? ((passed / total) * 100).toFixed(1)
+		        : "0.0";
+
+		    document.getElementById("passPercentage").textContent =
+		        percentage + "%";
+
+		    document.getElementById("reportMessage").textContent =
+		        data.reportMessage || "No report information was returned.";
+
+		    resultsBody.replaceChildren();
+
+
+	    const results = Array.isArray(data.results) ? data.results : [];
+
+	    if (results.length === 0) {
+	        const row = document.createElement("tr");
+	        const cell = document.createElement("td");
+
+	        cell.colSpan = 6;
+	        cell.className = "empty";
+	        cell.textContent = "No test cases were generated for this website.";
+
+	        row.appendChild(cell);
+	        resultsBody.appendChild(row);
+	    } else {
+	        results.forEach(test => {
+	            const row = document.createElement("tr");
+	            const status = String(test.result || "ERROR").toUpperCase();
+
+	            addCell(row, test.id);
+	            addCell(row, test.name);
+	            addCell(row, test.input);
+	            addCell(row, test.expectedResult);
+	            addCell(row, test.actualResult || test.detail);
+
+	            const statusCell = document.createElement("td");
+	            const badge = document.createElement("span");
+
+	            badge.className = "status status-" + status;
+	            badge.textContent = status;
+
+	            statusCell.appendChild(badge);
+	            row.appendChild(statusCell);
+	            resultsBody.appendChild(row);
+	        });
+	    }
+
+	    summarySection.hidden = false;
+	}
+
+
+    scanForm.addEventListener("submit", async function(event) {
+		
+        event.preventDefault();
+
+        const url = websiteUrl.value.trim();
+	
+
+        if (!url) {
+            showMessage("Please enter a website URL.", "error");
+            return;
+        }
+
+        scanButton.disabled = true;
+        scanButton.textContent = "Testing...";
+        summarySection.hidden = true;
+
+        showMessage(
+            "Scanning the website and executing generated tests. "
+            + "This may take some time.",
+            "info"
+        );
+
+        try {
+            const response = await fetch("/api/scan", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "text/plain; charset=UTF-8"
+                },
+                body: url
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "The server could not complete the scan."
+                );
+            }
+
+            renderResults(data);
+
+            showMessage(
+                data.message || "Testing completed.",
+                "success"
+            );
+
+        } catch (error) {
+            showMessage(
+                error.message
+                    || "Could not contact the testing server.",
+                "error"
+            );
+
+        } finally {
+            scanButton.disabled = false;
+            scanButton.textContent = "Start Testing";
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+Test Case ID,Test Name,Result
+TC001,"Verify valid input entry - Username",PASS
+TC002,"Verify required field validation - Username",PASS
+TC003,"Verify valid input pattern - Username",PASS
+TC004,"Verify invalid character is rejected - Username",PASS
+TC005,"Verify short input violates pattern - Username",PASS
+TC006,"Verify input pattern constraint - Username",PASS
+TC007,"Verify valid input entry - Email",PASS
+TC008,"Verify required field validation - Email",PASS
+TC009,"Verify valid email format - Email",PASS
+TC010,"Verify invalid email format - Email",PASS
+TC011,"Verify email without at sign is invalid - Email",PASS
+TC012,"Verify password field accepts input - Password",PASS
+TC013,"Verify required password validation - Password",PASS
+TC014,"Verify minimum input length - Password",PASS
+TC015,"Verify disabled field cannot be edited - Disabled Field",PASS
+TC016,"Verify read-only field cannot be edited - Read-only Field",PASS
+TC017,"Verify checkbox is enabled - Remember me",PASS
+TC018,"Verify checkbox can be selected - Remember me",PASS
+TC019,"Verify checkbox can be deselected - Remember me",PASS
+TC020,"Verify radio button is enabled - Male",PASS
+TC021,"Verify radio button selection - Male",PASS
+TC022,"Verify radio button is enabled - Female",PASS
+TC023,"Verify radio button selection - Female",PASS
+TC024,"Verify valid input entry - input",PASS
+TC025,"Verify valid input entry - input",PASS
+TC026,"Verify valid input entry - input",PASS
+TC027,"Verify button is enabled - Login",PASS
+TC028,"Verify valid input entry - Comments:",PASS
+TC029,"Verify required field validation - Comments:",PASS
+TC030,"Verify minimum input length - Comments:",PASS
+TC031,"Verify maximum input length - Comments:",PASS
+TC032,"Verify dropdown is enabled - Select country
+            India
+            United States
+            United Kingdom",PASS
+TC033,"Verify dropdown option exists - India - Select country
+            India
+            United States
+            United Kingdom",PASS
+TC034,"Verify dropdown selection - India - Select country
+            India
+            United States
+            United Kingdom",PASS
+TC035,"Verify selected dropdown text - India - Select country
+            India
+            United States
+            United Kingdom",PASS
+TC036,"Verify dropdown option exists - United States - Select country
+            India
+            United States
+            United Kingdom",PASS
+TC037,"Verify dropdown selection - United States - Select country
+            India
+            United States
+            United Kingdom",PASS
+TC038,"Verify selected dropdown text - United States - Select country
+            India
+            United States
+            United Kingdom",PASS
+TC039,"Verify dropdown option exists - United Kingdom - Select country
+            India
+            United States
+            United Kingdom",PASS
+TC040,"Verify dropdown selection - United Kingdom - Select country
+            India
+            United States
+            United Kingdom",PASS
+TC041,"Verify selected dropdown text - United Kingdom - Select country
+            India
+            United States
+            United Kingdom",PASS

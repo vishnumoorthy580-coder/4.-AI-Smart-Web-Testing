@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Content Test</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .spacer {
+            height: 1600px;
+            background: linear-gradient(white, lightgray);
+        }
+
+        #dynamicArea {
+            min-height: 300px;
+            padding: 20px;
+            background-color: #e8f4ff;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Dynamic Content Detection Test</h1>
+
+    <p>This input is available when the page initially loads.</p>
+
+    <input
+        type="text"
+        id="staticInput"
+        placeholder="Static input"
+    >
+
+    <div class="spacer">
+        <h2>Scroll down to load dynamic content</h2>
+    </div>
+
+    <div id="dynamicArea">
+        <h2>Dynamic Content Area</h2>
+        <p>Waiting for dynamic content...</p>
+    </div>
+
+    <script>
+
+		let contentLoaded = false;
+
+		window.addEventListener("scroll", function () {
+
+		    if (!contentLoaded && window.scrollY >= 300) {
+
+		        contentLoaded = true;
+
+		        const input = document.createElement("input");
+
+		        input.type = "text";
+		        input.placeholder = "Dynamically loaded input";
+
+		        input.setAttribute(
+		            "data-testid",
+		            "dynamic-after-scroll"
+		        );
+
+		        document.getElementById("dynamicArea")
+		                .appendChild(input);
+
+		        console.log("Dynamic input loaded after scrolling.");
+		    }
+		});
+
+    </script>
+
+</body>
+</html>

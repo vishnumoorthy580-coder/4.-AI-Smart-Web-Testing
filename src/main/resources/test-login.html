@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Login Page</title>
+
+    <style>
+        /* Elements used only to test hidden-element detection */
+        .hidden-test-element {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Login</h1>
+
+    <form id="loginForm">
+
+        <label for="username">Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter username"
+            pattern="[A-Za-z0-9_]{3,20}"
+            title="Username must contain 3 to 20 letters, numbers, or underscores."
+            required>
+
+        <br><br>
+
+        <label for="email">Email</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter email address"
+            required>
+
+        <br><br>
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter password"
+            minlength="8"
+            required>
+
+        <br><br>
+
+        <label for="disabledField">Disabled Field</label>
+        <input
+            type="text"
+            id="disabledField"
+            name="disabledField"
+            value="Cannot edit this field"
+            disabled>
+
+        <br><br>
+
+        <label for="readOnlyField">Read-only Field</label>
+        <input
+            type="text"
+            id="readOnlyField"
+            name="readOnlyField"
+            value="Read-only information"
+            readonly>
+
+        <br><br>
+
+        <label for="country">Country:</label>
+        <select id="country" name="country">
+            <option value="">Select country</option>
+            <option value="india">India</option>
+            <option value="usa">United States</option>
+            <option value="uk">United Kingdom</option>
+        </select>
+
+        <br><br>
+
+        <input
+            type="checkbox"
+            id="remember"
+            name="remember">
+        <label for="remember">Remember me</label>
+
+        <br><br>
+
+        <p>Gender:</p>
+
+        <input
+            type="radio"
+            id="male"
+            name="gender"
+            value="male">
+        <label for="male">Male</label>
+
+        <input
+            type="radio"
+            id="female"
+            name="gender"
+            value="female">
+        <label for="female">Female</label>
+
+        <br><br>
+
+        <label for="comments">Comments:</label>
+        <br>
+        <textarea
+            id="comments"
+            name="comments"
+            placeholder="Enter your comments"
+            minlength="5"
+            maxlength="200"
+            rows="4"
+            cols="30"
+            required></textarea>
+
+        <br><br>
+
+        <!-- New elements for data attribute locator testing -->
+
+        <h3>Locator Testing</h3>
+
+        <input
+            type="text"
+            data-testid="test-id-field">
+
+        <br><br>
+
+        <input
+            type="text"
+            data-test="test-attribute-field">
+
+        <br><br>
+
+        <input
+            type="text"
+            data-qa="qa-attribute-field">
+
+        <br><br>
+
+        <button
+            type="submit"
+            id="loginButton">
+            Login
+        </button>
+
+        <!-- Hidden elements for scanner verification -->
+
+        <input
+            type="text"
+            id="hiddenInput"
+            name="hiddenInput"
+            class="hidden-test-element">
+
+        <button
+            type="button"
+            id="hiddenButton"
+            class="hidden-test-element">
+            Hidden Button
+        </button>
+
+        <textarea
+            id="hiddenTextarea"
+            name="hiddenTextarea"
+            class="hidden-test-element"></textarea>
+
+        <select
+            id="hiddenDropdown"
+            name="hiddenDropdown"
+            class="hidden-test-element">
+            <option value="hidden">Hidden Option</option>
+        </select>
+
+        <a
+            href="https://example.com"
+            id="hiddenLink"
+            class="hidden-test-element">
+            Hidden Link
+        </a>
+
+    </form>
+
+</body>
+</html>

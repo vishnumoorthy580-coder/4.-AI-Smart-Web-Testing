@@ -1,0 +1,24 @@
+TEST EXECUTION SUMMARY
+Total Tests,9
+Passed,9
+Failed,0
+Errors,0
+Unsupported,0
+Pass Percentage,100.0%
+
+Test Case Number,Description,Input,Expected Result,Actual Result,Status
+"TC001","Verify valid input entry - username","TestSample","The field should accept and retain the entered value.","PASS","PASS"
+"TC002","Verify required field validation - username","","The empty required field should be invalid.","PASS","PASS"
+"TC003","Verify input pattern constraint - username","","The field should declare a pattern constraint.","PASS","PASS"
+"TC004","Verify password field accepts input - password","Sample@12345","The field should accept and retain the entered value.","PASS","PASS"
+"TC005","Verify required password validation - password","","The empty required field should be invalid.","PASS","PASS"
+"TC006","Verify selection control is available - remember","","The element should be visible and enabled.","PASS","PASS"
+"TC007","Verify button is enabled - Login","","The element should be visible and enabled.","PASS","PASS"
+"TC008","Verify dropdown is enabled - Select country
+      India
+      United States
+      United Kingdom","","The element should be visible and enabled.","PASS","PASS"
+"TC009","Verify dropdown option exists - Select country
+      India
+      United States
+      United Kingdom","india","The specified dropdown option should exist and be selectable.","PASS","PASS"

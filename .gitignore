@@ -1,0 +1,9 @@
+target/
+.classpath
+.project
+.settings/
+*.log
+AI-Smart-Web-Testing-Source.zip
+pom-backup.txt
+mvn
+[Help
