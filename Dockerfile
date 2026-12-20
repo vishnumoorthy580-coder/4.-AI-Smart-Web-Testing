@@ -18,6 +18,8 @@ WORKDIR /app
 COPY --from=build /app/target/automation-engine-1.0-SNAPSHOT.jar /app/app.jar
 COPY --from=build /app/src/main/resources /app/src/main/resources
 
+USER root
+
 RUN mkdir -p /app/src/main/reports \
     && chown -R seluser:seluser /app
 
